@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** looking up a column an expected result's row does not have now throws `KeyNotFoundException` instead of `NotSupportedException`, as `Pure.Collections.Generic` 0.1.0-preview.4.0.0 does. `ContainsKey` and `TryGetValue` are unchanged.
+- **Breaking:** `Equals` and `==` of the cells of an expected result (`InvariantCell` and the Pure primitives it holds) now throw `NotSupportedException` instead of returning `false`, as `Pure.Primitives` 4.x and `Pure.RelationalSchema.Storage.Samples` 0.1.0-preview.2.0.0 do. Compare results by structural hash with `SequenceEqual`.
+- **Breaking:** structural hashes of every expected result change, because `Pure.RelationalSchema.HashCodes` 4.0.0 computes different values. Recompute any hash you persisted; PostgreSQL object names derived from them change.
+- Builds on `Pure.Primitives` 4.1.0, `Pure.Primitives.String.Operations` 2.0.0, `Pure.RelationalSchema` 3.0.0, `Pure.RelationalSchema.HashCodes` 4.0.0, `Pure.RelationalSchema.Samples` 0.1.0-preview.2.0.0, `Pure.RelationalSchema.Storage` 0.1.0-preview.9.0.0, `Pure.RelationalSchema.Storage.Samples` 0.1.0-preview.2.0.0 and `Pure.Collections.Generic` 0.1.0-preview.4.0.0. No sample is renamed, every sample serializes to the same PureQL document and every expected result is unchanged.
+- The README's dependency list names these versions and links the matching tags; the links of `Pure.RelationalSchema.Samples` and `Pure.RelationalSchema.Storage.Samples` pointed at a `0.1.0-preview.2.0.1` tag that does not exist.
+
 ## [0.1.0-preview.4.1.0] - 2026-11-25
 
 ### Added
